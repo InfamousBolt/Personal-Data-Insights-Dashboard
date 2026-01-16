@@ -1,0 +1,37 @@
+@page "/dashboard"
+@using PersonalDataDashboard.Web.Components.Shared
+@using PersonalDataDashboard.Web.Components.Shared.Charts
+
+<PageTitle>Dashboard - Personal Data Dashboard</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-4">Expense Dashboard</MudText>
+
+<MudStack Spacing="4">
+    <SummaryCards @ref="_summaryCards" />
+
+    <MudGrid>
+        <MudItem xs="12" md="6">
+            <LineChart @ref="_lineChart" />
+        </MudItem>
+        <MudItem xs="12" md="6">
+            <PieChart @ref="_pieChart" />
+        </MudItem>
+    </MudGrid>
+
+    <DataGrid @ref="_dataGrid" OnDataCleared="RefreshAll" />
+</MudStack>
+
+@code {
+    private SummaryCards? _summaryCards;
+    private LineChart? _lineChart;
+    private PieChart? _pieChart;
+    private DataGrid? _dataGrid;
+
+    private async Task RefreshAll()
+    {
+        if (_summaryCards != null) await _summaryCards.LoadDataAsync();
+        if (_lineChart != null) await _lineChart.LoadDataAsync();
+        if (_pieChart != null) await _pieChart.LoadDataAsync();
+        if (_dataGrid != null) await _dataGrid.LoadDataAsync();
+    }
+}

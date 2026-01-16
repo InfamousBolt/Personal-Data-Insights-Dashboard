@@ -1,0 +1,80 @@
+@using ApexCharts
+@inject DataService DataService
+
+<MudPaper Class="pa-4" Elevation="2">
+    <MudText Typo="Typo.h6" Class="mb-4">Spending by Category</MudText>
+
+    @if (_chartData.Any())
+    {
+        <ApexChart TItem="CategoryDataPoint"
+                   Title=""
+                   Height="300">
+            <ApexPointSeries TItem="CategoryDataPoint"
+                             Items="_chartData"
+                             Name="Amount"
+                             SeriesType="SeriesType.Donut"
+                             XValue="@(e => e.Category)"
+                             YValue="@(e => e.Amount)"
+                             ShowDataLabels="true" />
+        </ApexChart>
+
+        <MudDivider Class="my-4" />
+
+        <MudSimpleTable Dense="true" Hover="true" Style="overflow-x: auto;">
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th style="text-align: right;">Amount</th>
+                    <th style="text-align: right;">Percentage</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in _chartData.OrderByDescending(x => x.Amount))
+                {
+                    <tr>
+                        <td>@item.Category</td>
+                        <td style="text-align: right;">@item.Amount.ToString("C2")</td>
+                        <td style="text-align: right;">@item.Percentage.ToString("F1")%</td>
+                    </tr>
+                }
+            </tbody>
+        </MudSimpleTable>
+    }
+    else
+    {
+        <MudText Typo="Typo.body1" Align="MudBlazor.Align.Center" Class="pa-8 mud-text-secondary">
+            No data to display. Upload a CSV file to see category breakdown.
+        </MudText>
+    }
+</MudPaper>
+
+@code {
+    private List<CategoryDataPoint> _chartData = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadDataAsync();
+    }
+
+    public async Task LoadDataAsync()
+    {
+        var data = await DataService.GetExpensesByCategoryAsync();
+        var total = data.Values.Sum();
+
+        _chartData = data.Select(kvp => new CategoryDataPoint
+        {
+            Category = kvp.Key,
+            Amount = kvp.Value,
+            Percentage = total > 0 ? (double)(kvp.Value / total * 100) : 0
+        }).ToList();
+
+        StateHasChanged();
+    }
+
+    private class CategoryDataPoint
+    {
+        public string Category { get; set; } = string.Empty;
+        public decimal Amount { get; set; }
+        public double Percentage { get; set; }
+    }
+}

@@ -1,0 +1,130 @@
+@using ApexCharts
+@inject DataService DataService
+
+<MudPaper Class="pa-4" Elevation="2">
+    <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center" Class="mb-4">
+        <MudText Typo="Typo.h6">Spending Over Time</MudText>
+        <MudChipSet T="string" SelectedValue="_grouping" SelectedValueChanged="OnGroupingChanged" SelectionMode="SelectionMode.SingleSelection">
+            <MudChip Value="@("daily")" Variant="Variant.Text">Daily</MudChip>
+            <MudChip Value="@("weekly")" Variant="Variant.Text">Weekly</MudChip>
+            <MudChip Value="@("monthly")" Variant="Variant.Text">Monthly</MudChip>
+        </MudChipSet>
+    </MudStack>
+
+    @if (_chartData.Any())
+    {
+        <ApexChart TItem="ChartDataPoint"
+                       Options="_chartOptions"
+                       Height="300"
+                       @ref="_chart">
+                <ApexPointSeries TItem="ChartDataPoint"
+                                 Items="_chartData"
+                                 Name="Spending"
+                                 SeriesType="SeriesType.Line"
+                                 XValue="@(e => e.Label)"
+                                 YValue="@(e => (decimal)e.Value)" />
+            </ApexChart>
+        </div>
+    }
+    else
+    {
+        <MudText Typo="Typo.body1" Align="MudBlazor.Align.Center" Class="pa-8 mud-text-secondary">
+            No data to display. Upload a CSV file to see trends.
+        </MudText>
+    }
+</MudPaper>
+
+@code {
+    private string _grouping = "daily";
+    private List<ChartDataPoint> _chartData = new();
+    private ApexChartOptions<ChartDataPoint> _chartOptions = new();
+    private ApexChart<ChartDataPoint>? _chart;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _chartOptions = new ApexChartOptions<ChartDataPoint>
+        {
+            Chart = new Chart
+            {
+                Toolbar = new Toolbar { Show = false },
+                Background = "transparent"
+            },
+            Stroke = new Stroke
+            {
+                Curve = Curve.Smooth,
+                Width = 3
+            },
+            Markers = new Markers
+            {
+                Size = 4
+            },
+            Xaxis = new XAxis
+            {
+                Labels = new XAxisLabels
+                {
+                    Rotate = -45
+                }
+            },
+            Yaxis = new List<YAxis>
+            {
+                new YAxis
+                {
+                    Labels = new YAxisLabels
+                    {
+                        Formatter = "function(val) { return '$' + val.toFixed(2); }"
+                    }
+                }
+            }
+        };
+
+        _grouping = await DataService.DetermineOptimalGroupingAsync();
+        await LoadDataAsync();
+    }
+
+    public async Task LoadDataAsync()
+    {
+        var data = await DataService.GetExpensesByDateAsync(_grouping);
+        Console.WriteLine($"LineChart: Loaded {data.Count} data points for grouping '{_grouping}'");
+
+        _chartData = data.Select(d => new ChartDataPoint
+        {
+            Label = FormatDate(d.Date, _grouping),
+            Value = (double)d.Amount
+        }).ToList();
+
+        foreach (var point in _chartData.Take(3))
+        {
+            Console.WriteLine($"  - {point.Label}: ${point.Value:F2}");
+        }
+
+        StateHasChanged();
+
+        // Force chart refresh
+        if (_chart != null)
+        {
+            await _chart.UpdateSeriesAsync(true);
+        }
+    }
+
+    private async Task OnGroupingChanged(string? value)
+    {
+        if (value != null)
+        {
+            _grouping = value;
+            await LoadDataAsync();
+        }
+    }
+
+    private static string FormatDate(DateTime date, string grouping) => grouping switch
+    {
+        "weekly" => $"Week of {date:MMM d}",
+        "monthly" => date.ToString("MMM yyyy"),
+        _ => date.ToString("MMM d")
+    };
+
+    private class ChartDataPoint
+    {
+        public string Label { get; set; } = string.Empty;
+        public double Value { get; set; }
+    }
+}

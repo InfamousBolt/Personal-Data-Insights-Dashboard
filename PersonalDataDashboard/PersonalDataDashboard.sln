@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{7B25BA2D-6E83-4BDA-BB32-FB46BBBC70E4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PersonalDataDashboard.Data", "src\PersonalDataDashboard.Data\PersonalDataDashboard.Data.csproj", "{5EA79131-759E-4BB9-B9A7-45150CD28A4A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PersonalDataDashboard.Web", "src\PersonalDataDashboard.Web\PersonalDataDashboard.Web.csproj", "{1A949A8E-2D74-4E5A-BA7B-1CABAC926CFF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5EA79131-759E-4BB9-B9A7-45150CD28A4A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5EA79131-759E-4BB9-B9A7-45150CD28A4A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5EA79131-759E-4BB9-B9A7-45150CD28A4A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5EA79131-759E-4BB9-B9A7-45150CD28A4A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1A949A8E-2D74-4E5A-BA7B-1CABAC926CFF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1A949A8E-2D74-4E5A-BA7B-1CABAC926CFF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1A949A8E-2D74-4E5A-BA7B-1CABAC926CFF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1A949A8E-2D74-4E5A-BA7B-1CABAC926CFF}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{5EA79131-759E-4BB9-B9A7-45150CD28A4A} = {7B25BA2D-6E83-4BDA-BB32-FB46BBBC70E4}
+		{1A949A8E-2D74-4E5A-BA7B-1CABAC926CFF} = {7B25BA2D-6E83-4BDA-BB32-FB46BBBC70E4}
+	EndGlobalSection
+EndGlobal

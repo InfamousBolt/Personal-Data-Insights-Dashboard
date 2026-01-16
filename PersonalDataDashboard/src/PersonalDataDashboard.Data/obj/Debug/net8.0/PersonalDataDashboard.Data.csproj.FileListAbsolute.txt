@@ -1,0 +1,12 @@
+/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/src/PersonalDataDashboard.Data/bin/Debug/net8.0/PersonalDataDashboard.Data.deps.json
+/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/src/PersonalDataDashboard.Data/bin/Debug/net8.0/PersonalDataDashboard.Data.dll
+/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/src/PersonalDataDashboard.Data/bin/Debug/net8.0/PersonalDataDashboard.Data.pdb
+/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/src/PersonalDataDashboard.Data/obj/Debug/net8.0/PersonalDataDashboard.Data.csproj.AssemblyReference.cache
+/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/src/PersonalDataDashboard.Data/obj/Debug/net8.0/PersonalDataDashboard.Data.GeneratedMSBuildEditorConfig.editorconfig
+/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/src/PersonalDataDashboard.Data/obj/Debug/net8.0/PersonalDataDashboard.Data.AssemblyInfoInputs.cache
+/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/src/PersonalDataDashboard.Data/obj/Debug/net8.0/PersonalDataDashboard.Data.AssemblyInfo.cs
+/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/src/PersonalDataDashboard.Data/obj/Debug/net8.0/PersonalDataDashboard.Data.csproj.CoreCompileInputs.cache
+/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/src/PersonalDataDashboard.Data/obj/Debug/net8.0/PersonalDataDashboard.Data.dll
+/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/src/PersonalDataDashboard.Data/obj/Debug/net8.0/refint/PersonalDataDashboard.Data.dll
+/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/src/PersonalDataDashboard.Data/obj/Debug/net8.0/PersonalDataDashboard.Data.pdb
+/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/src/PersonalDataDashboard.Data/obj/Debug/net8.0/ref/PersonalDataDashboard.Data.dll

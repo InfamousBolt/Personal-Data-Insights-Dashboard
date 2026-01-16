@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "dgSpecHash": "pTjxZ1a+I3iLALE9cwq7GvKeGB21LTZt0O/e0rrKsGLRs2tD8umlAXP4C3QeJ6CI7ZQfeXF54LidSii8Ixh3FQ==",
+  "success": true,
+  "projectFilePath": "/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/src/PersonalDataDashboard.Data/PersonalDataDashboard.Data.csproj",
+  "expectedPackageFiles": [
+    "/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/.nuget/microsoft.data.sqlite.core/8.0.23/microsoft.data.sqlite.core.8.0.23.nupkg.sha512",
+    "/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/.nuget/microsoft.entityframeworkcore/8.0.23/microsoft.entityframeworkcore.8.0.23.nupkg.sha512",
+    "/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/.nuget/microsoft.entityframeworkcore.abstractions/8.0.23/microsoft.entityframeworkcore.abstractions.8.0.23.nupkg.sha512",
+    "/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/.nuget/microsoft.entityframeworkcore.analyzers/8.0.23/microsoft.entityframeworkcore.analyzers.8.0.23.nupkg.sha512",
+    "/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/.nuget/microsoft.entityframeworkcore.relational/8.0.23/microsoft.entityframeworkcore.relational.8.0.23.nupkg.sha512",
+    "/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/.nuget/microsoft.entityframeworkcore.sqlite/8.0.23/microsoft.entityframeworkcore.sqlite.8.0.23.nupkg.sha512",
+    "/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/.nuget/microsoft.entityframeworkcore.sqlite.core/8.0.23/microsoft.entityframeworkcore.sqlite.core.8.0.23.nupkg.sha512",
+    "/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/.nuget/microsoft.extensions.caching.abstractions/8.0.0/microsoft.extensions.caching.abstractions.8.0.0.nupkg.sha512",
+    "/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/.nuget/microsoft.extensions.caching.memory/8.0.1/microsoft.extensions.caching.memory.8.0.1.nupkg.sha512",
+    "/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/.nuget/microsoft.extensions.configuration.abstractions/8.0.0/microsoft.extensions.configuration.abstractions.8.0.0.nupkg.sha512",
+    "/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/.nuget/microsoft.extensions.dependencyinjection/8.0.1/microsoft.extensions.dependencyinjection.8.0.1.nupkg.sha512",
+    "/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/.nuget/microsoft.extensions.dependencyinjection.abstractions/8.0.2/microsoft.extensions.dependencyinjection.abstractions.8.0.2.nupkg.sha512",
+    "/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/.nuget/microsoft.extensions.dependencymodel/8.0.2/microsoft.extensions.dependencymodel.8.0.2.nupkg.sha512",
+    "/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/.nuget/microsoft.extensions.logging/8.0.1/microsoft.extensions.logging.8.0.1.nupkg.sha512",
+    "/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/.nuget/microsoft.extensions.logging.abstractions/8.0.2/microsoft.extensions.logging.abstractions.8.0.2.nupkg.sha512",
+    "/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/.nuget/microsoft.extensions.options/8.0.2/microsoft.extensions.options.8.0.2.nupkg.sha512",
+    "/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/.nuget/microsoft.extensions.primitives/8.0.0/microsoft.extensions.primitives.8.0.0.nupkg.sha512",
+    "/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/.nuget/sqlitepclraw.bundle_e_sqlite3/2.1.6/sqlitepclraw.bundle_e_sqlite3.2.1.6.nupkg.sha512",
+    "/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/.nuget/sqlitepclraw.core/2.1.6/sqlitepclraw.core.2.1.6.nupkg.sha512",
+    "/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/.nuget/sqlitepclraw.lib.e_sqlite3/2.1.6/sqlitepclraw.lib.e_sqlite3.2.1.6.nupkg.sha512",
+    "/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/.nuget/sqlitepclraw.provider.e_sqlite3/2.1.6/sqlitepclraw.provider.e_sqlite3.2.1.6.nupkg.sha512",
+    "/Users/keshavagarwal/Desktop/organizer/PersonalDataDashboard/.nuget/system.memory/4.5.3/system.memory.4.5.3.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -1,0 +1,64 @@
+@page "/"
+
+<PageTitle>Personal Data Dashboard</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Medium">
+    <MudStack Spacing="6" Class="my-8" AlignItems="AlignItems.Center">
+        <MudIcon Icon="@Icons.Material.Filled.InsertChart" Color="Color.Primary" Style="font-size: 5rem;" />
+
+        <MudText Typo="Typo.h3" Align="Align.Center">Personal Data Dashboard</MudText>
+
+        <MudText Typo="Typo.h6" Align="Align.Center" Class="mud-text-secondary">
+            Upload your expense data and gain insights through interactive visualizations
+        </MudText>
+
+        <MudStack Row="true" Spacing="4" Class="mt-4">
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Large"
+                       Href="/upload" StartIcon="@Icons.Material.Filled.Upload">
+                Upload CSV
+            </MudButton>
+            <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Large"
+                       Href="/dashboard" StartIcon="@Icons.Material.Filled.Dashboard">
+                View Dashboard
+            </MudButton>
+        </MudStack>
+
+        <MudDivider Class="my-8" Style="width: 100%;" />
+
+        <MudGrid Spacing="4">
+            <MudItem xs="12" sm="4">
+                <MudPaper Class="pa-4" Elevation="0">
+                    <MudStack AlignItems="AlignItems.Center" Spacing="2">
+                        <MudIcon Icon="@Icons.Material.Filled.CloudUpload" Color="Color.Info" Style="font-size: 3rem;" />
+                        <MudText Typo="Typo.h6">Easy Upload</MudText>
+                        <MudText Typo="Typo.body2" Align="Align.Center" Class="mud-text-secondary">
+                            Simply upload your expense CSV file to get started
+                        </MudText>
+                    </MudStack>
+                </MudPaper>
+            </MudItem>
+            <MudItem xs="12" sm="4">
+                <MudPaper Class="pa-4" Elevation="0">
+                    <MudStack AlignItems="AlignItems.Center" Spacing="2">
+                        <MudIcon Icon="@Icons.Material.Filled.PieChart" Color="Color.Success" Style="font-size: 3rem;" />
+                        <MudText Typo="Typo.h6">Visual Insights</MudText>
+                        <MudText Typo="Typo.body2" Align="Align.Center" Class="mud-text-secondary">
+                            See your spending patterns with interactive charts
+                        </MudText>
+                    </MudStack>
+                </MudPaper>
+            </MudItem>
+            <MudItem xs="12" sm="4">
+                <MudPaper Class="pa-4" Elevation="0">
+                    <MudStack AlignItems="AlignItems.Center" Spacing="2">
+                        <MudIcon Icon="@Icons.Material.Filled.Storage" Color="Color.Warning" Style="font-size: 3rem;" />
+                        <MudText Typo="Typo.h6">Local Storage</MudText>
+                        <MudText Typo="Typo.body2" Align="Align.Center" Class="mud-text-secondary">
+                            Your data stays on your machine with SQLite
+                        </MudText>
+                    </MudStack>
+                </MudPaper>
+            </MudItem>
+        </MudGrid>
+    </MudStack>
+</MudContainer>

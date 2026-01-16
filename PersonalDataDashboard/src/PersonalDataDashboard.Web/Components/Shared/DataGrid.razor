@@ -1,0 +1,109 @@
+@inject DataService DataService
+@inject ISnackbar Snackbar
+@inject IDialogService DialogService
+
+<MudPaper Class="pa-4" Elevation="2">
+    <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center" Class="mb-4">
+        <MudText Typo="Typo.h6">Expense Records</MudText>
+        <MudStack Row="true" Spacing="2">
+            <MudSelect T="string" Label="Filter by Category" Value="_selectedCategory" ValueChanged="OnCategoryFilterChanged"
+                       Dense="true" Style="min-width: 150px;" Margin="Margin.Dense">
+                <MudSelectItem Value="@((string?)null)">All Categories</MudSelectItem>
+                @foreach (var category in _categories)
+                {
+                    <MudSelectItem Value="@category">@category</MudSelectItem>
+                }
+            </MudSelect>
+            <MudButton Variant="Variant.Outlined" Color="Color.Error" StartIcon="@Icons.Material.Filled.Delete"
+                       OnClick="ConfirmClearAll" Disabled="@(!_records.Any())">
+                Clear All
+            </MudButton>
+        </MudStack>
+    </MudStack>
+
+    <MudTable Items="@_filteredRecords" T="ExpenseRecord" Dense="true" Striped="true" Hover="true"
+              RowsPerPage="10" AllowUnsorted="false">
+        <HeaderContent>
+            <MudTh><MudTableSortLabel SortBy="new Func<ExpenseRecord, object>(x => x.Date)">Date</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="new Func<ExpenseRecord, object>(x => x.Category)">Category</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="new Func<ExpenseRecord, object>(x => x.Amount)">Amount</MudTableSortLabel></MudTh>
+            <MudTh>Description</MudTh>
+        </HeaderContent>
+        <RowTemplate>
+            <MudTd DataLabel="Date">@context.Date.ToString("yyyy-MM-dd")</MudTd>
+            <MudTd DataLabel="Category">@context.Category</MudTd>
+            <MudTd DataLabel="Amount">@context.Amount.ToString("C2")</MudTd>
+            <MudTd DataLabel="Description">@context.Description</MudTd>
+        </RowTemplate>
+        <NoRecordsContent>
+            <MudText Typo="Typo.body1" Align="Align.Center" Class="pa-4">
+                No expense records found. Upload a CSV file to get started.
+            </MudText>
+        </NoRecordsContent>
+        <PagerContent>
+            <MudTablePager PageSizeOptions="new int[] { 10, 25, 50 }" />
+        </PagerContent>
+    </MudTable>
+
+    <MudText Typo="Typo.caption" Class="mt-2 mud-text-secondary">
+        Total: @_filteredRecords.Count records
+    </MudText>
+</MudPaper>
+
+@code {
+    [Parameter]
+    public EventCallback OnDataCleared { get; set; }
+
+    private List<ExpenseRecord> _records = new();
+    private List<ExpenseRecord> _filteredRecords = new();
+    private List<string> _categories = new();
+    private string? _selectedCategory;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadDataAsync();
+    }
+
+    public async Task LoadDataAsync()
+    {
+        _records = await DataService.GetAllRecordsAsync();
+        _categories = await DataService.GetCategoriesAsync();
+        ApplyFilter();
+        StateHasChanged();
+    }
+
+    private void ApplyFilter()
+    {
+        _filteredRecords = string.IsNullOrEmpty(_selectedCategory)
+            ? _records.ToList()
+            : _records.Where(r => r.Category == _selectedCategory).ToList();
+    }
+
+    private void OnCategoryFilterChanged(string? value)
+    {
+        _selectedCategory = value;
+        ApplyFilter();
+        StateHasChanged();
+    }
+
+    private async Task ConfirmClearAll()
+    {
+        var result = await DialogService.ShowMessageBox(
+            "Confirm Delete",
+            "Are you sure you want to delete all expense records? This action cannot be undone.",
+            yesText: "Delete All",
+            cancelText: "Cancel");
+
+        if (result == true)
+        {
+            await DataService.DeleteAllRecordsAsync();
+            _records.Clear();
+            _filteredRecords.Clear();
+            _categories.Clear();
+            _selectedCategory = null;
+            Snackbar.Add("All records deleted", Severity.Info);
+            await OnDataCleared.InvokeAsync();
+            StateHasChanged();
+        }
+    }
+}

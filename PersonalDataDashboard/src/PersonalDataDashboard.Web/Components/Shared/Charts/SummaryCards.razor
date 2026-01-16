@@ -1,0 +1,77 @@
+@inject DataService DataService
+
+<MudGrid>
+    <MudItem xs="12" sm="6" md="3">
+        <MudPaper Class="pa-4" Elevation="2">
+            <MudStack>
+                <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Start">
+                    <MudText Typo="Typo.subtitle2" Class="mud-text-secondary">Total Expenses</MudText>
+                    <MudIcon Icon="@Icons.Material.Filled.AttachMoney" Color="Color.Primary" />
+                </MudStack>
+                <MudText Typo="Typo.h4">@_total.ToString("C2")</MudText>
+            </MudStack>
+        </MudPaper>
+    </MudItem>
+
+    <MudItem xs="12" sm="6" md="3">
+        <MudPaper Class="pa-4" Elevation="2">
+            <MudStack>
+                <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Start">
+                    <MudText Typo="Typo.subtitle2" Class="mud-text-secondary">Average Expense</MudText>
+                    <MudIcon Icon="@Icons.Material.Filled.TrendingUp" Color="Color.Secondary" />
+                </MudStack>
+                <MudText Typo="Typo.h4">@_average.ToString("C2")</MudText>
+            </MudStack>
+        </MudPaper>
+    </MudItem>
+
+    <MudItem xs="12" sm="6" md="3">
+        <MudPaper Class="pa-4" Elevation="2">
+            <MudStack>
+                <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Start">
+                    <MudText Typo="Typo.subtitle2" Class="mud-text-secondary">Total Transactions</MudText>
+                    <MudIcon Icon="@Icons.Material.Filled.Receipt" Color="Color.Info" />
+                </MudStack>
+                <MudText Typo="Typo.h4">@_count</MudText>
+            </MudStack>
+        </MudPaper>
+    </MudItem>
+
+    <MudItem xs="12" sm="6" md="3">
+        <MudPaper Class="pa-4" Elevation="2">
+            <MudStack>
+                <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Start">
+                    <MudText Typo="Typo.subtitle2" Class="mud-text-secondary">Date Range</MudText>
+                    <MudIcon Icon="@Icons.Material.Filled.DateRange" Color="Color.Success" />
+                </MudStack>
+                <MudText Typo="Typo.h6">@_dateRange</MudText>
+            </MudStack>
+        </MudPaper>
+    </MudItem>
+</MudGrid>
+
+@code {
+    private decimal _total;
+    private decimal _average;
+    private int _count;
+    private string _dateRange = "-";
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadDataAsync();
+    }
+
+    public async Task LoadDataAsync()
+    {
+        _total = await DataService.GetTotalExpensesAsync();
+        _average = await DataService.GetAverageExpenseAsync();
+        _count = await DataService.GetRecordCountAsync();
+
+        var (min, max) = await DataService.GetDateRangeAsync();
+        _dateRange = min.HasValue && max.HasValue
+            ? $"{min.Value:MMM d} - {max.Value:MMM d, yyyy}"
+            : "-";
+
+        StateHasChanged();
+    }
+}

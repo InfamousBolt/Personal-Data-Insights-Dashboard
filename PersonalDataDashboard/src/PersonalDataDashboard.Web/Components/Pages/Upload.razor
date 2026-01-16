@@ -1,0 +1,67 @@
+@page "/upload"
+@using PersonalDataDashboard.Web.Components.Shared
+@inject NavigationManager Navigation
+
+<PageTitle>Upload CSV - Personal Data Dashboard</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-4">Upload Expense Data</MudText>
+
+<MudGrid>
+    <MudItem xs="12" md="6">
+        <FileUpload OnUploadComplete="OnUploadComplete" />
+    </MudItem>
+    <MudItem xs="12" md="6">
+        <MudPaper Class="pa-4" Elevation="2">
+            <MudText Typo="Typo.h6" Class="mb-4">CSV Format Guide</MudText>
+
+            <MudText Typo="Typo.body2" Class="mb-2">Your CSV file should have these columns:</MudText>
+
+            <MudSimpleTable Dense="true" Class="mb-4">
+                <thead>
+                    <tr>
+                        <th>Column</th>
+                        <th>Required</th>
+                        <th>Format</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Date</strong></td>
+                        <td>Yes</td>
+                        <td>YYYY-MM-DD or MM/DD/YYYY</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Category</strong></td>
+                        <td>Yes</td>
+                        <td>Text (e.g., Food, Transport)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Amount</strong></td>
+                        <td>Yes</td>
+                        <td>Positive number (e.g., 45.50)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Description</strong></td>
+                        <td>No</td>
+                        <td>Text</td>
+                    </tr>
+                </tbody>
+            </MudSimpleTable>
+
+            <MudText Typo="Typo.subtitle2" Class="mb-2">Example:</MudText>
+            <MudPaper Class="pa-2" Elevation="0" Style="background-color: var(--mud-palette-background-grey);">
+                <code style="font-size: 0.8rem; white-space: pre-wrap;">Date,Category,Amount,Description
+2024-01-15,Food,45.50,Grocery shopping
+2024-01-16,Transport,12.00,Uber ride
+2024-01-17,Entertainment,25.00,Movie tickets</code>
+            </MudPaper>
+        </MudPaper>
+    </MudItem>
+</MudGrid>
+
+@code {
+    private void OnUploadComplete()
+    {
+        Navigation.NavigateTo("/dashboard");
+    }
+}
